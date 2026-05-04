@@ -1,0 +1,20 @@
+<%! from django.utils.translation import ugettext as _ %>
+<html>
+<div style="max-width:700px;margin:0 auto">
+<div>
+<img src="https://wlc.unu.edu/static/UNU/images/emailbannerwlc.png" style="width:100%;margin-bottom:15px" class="CToWUd a6T" tabindex="0"><div class="a6S" dir="ltr" style="opacity: 0.01; left: 777px; top: 425px;"><div id=":ri" class="T-I J-J5-Ji aQv T-I-ax7 L3 a5q" role="button" tabindex="0" aria-label="Download attachment " data-tooltip-class="a1V" data-tooltip="Download"><div class="wkMEBb"><div class="aSK J-J5-Ji aYr"></div></div></div></div>
+</div>
+<p>You're almost there! Use the link to activate your account to access engaging, high-quality Water Learning Centre courses. Note that you will not be able to log back into your account until you have activated it.
+</p>
+% if is_secure:
+<a href="https://${ site }/activate/${ key }">https://${ site }/activate/${ key }</a>
+% else:
+<a href="http://${ site }/activate/${ key }">http://${ site }/activate/${ key }</a>
+% endif
+<br>
+<p>Enjoy learning with Water Learning Centre.</p>
+<p>The Water Learning Centre Team</p>
+<p>If you need help, email us at contact.inweh@unu.edu.</p>
+<p>This email message was automatically sent by <a href="http://wlc.unu.edu" target="_blank" data-saferedirecturl="https://www.google.com/url?q=http://wlc.unu.edu&amp;source=gmail&amp;ust=1608040814664000&amp;usg=AFQjCNFsK0u5yEhqgm-xBl9RdhfUHuyhCg">wlc.unu.edu</a> because someone attempted to create an account on Water Learning Centre using this email address.</p>
+</div>
+</html>

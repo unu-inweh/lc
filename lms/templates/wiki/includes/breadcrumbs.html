@@ -1,0 +1,70 @@
+## mako
+<%page expression_filter="h"/>
+<%!
+  from django.urls import reverse
+  from django.utils.translation import gettext as _
+%>
+
+<style>
+
+.content-wrapper .course-tabs li a.active , .course-tabs li a:hover{
+border-bottom: 5px solid #3C64B1 !important;
+color: #3C64B1 !important;
+}
+.content-wrapper .course-tabs li a {
+color: #505050 !important;
+font-size: 18px !important;
+font-weight: 700 !important;
+}
+.content-wrapper .course-tabs {
+margin-bottom: 20px;
+overflow-x: hidden;
+}
+
+html, a, body, h1, h2, h3, h4, h5, h6, li, button, input, textarea, p, span, div, option, select, label, input, form, ul, ol, strong {
+font-family: Muli !important;
+}
+
+.fa {
+font: normal normal normal 14px/1 FontAwesome !important;
+}
+
+</style>
+
+%if urlpath is not Undefined and urlpath:
+
+<header class="breadcrumbs-header">
+  <h2 class="sr">${_("Course Wiki")}</h2>
+  <ul class="breadcrumb pull-left" class="">
+    <%
+      # The create button links to the highest ancestor we have edit priveleges to
+      create_article_root = None
+    %>
+    %for ancestor in urlpath.cached_ancestors:
+      <li><a href="${reverse('wiki:get', kwargs={'path' : ancestor.path})}">${ancestor.article.current_revision.title}</a></li>
+      <%
+        if not create_article_root and ancestor.article.can_write(user):
+          create_article_root = ancestor
+      %>
+    %endfor
+    <li class="active"><a href="${reverse('wiki:get', kwargs={'path' : urlpath.path})}">${article.current_revision.title}</a></li>
+    <%
+      if not create_article_root and urlpath.article.can_write(user):
+        create_article_root = urlpath
+    %>
+  </ul>
+
+  <div class="global-functions pull-right">
+    <!-- <form class="search-wiki pull-left">
+      <input type="search" placeholder="search wiki" />
+    </form> -->
+    %if create_article_root:
+    <a class="add-article-btn btn pull-left" href="${reverse('wiki:create', kwargs={'path' : create_article_root.path})}" style="padding: 7px;">
+      <span class="icon fa fa-plus" aria-hidden="true"></span>
+      ${_("Add article")}
+    </a>
+    %endif
+  </div>
+</header>
+
+%endif

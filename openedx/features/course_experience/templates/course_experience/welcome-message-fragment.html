@@ -1,0 +1,85 @@
+## mako
+<%page expression_filter="h"/>
+<%namespace name='static' file='../static_content.html'/>
+<%!
+from django.utils.translation import ugettext as _
+from openedx.core.djangolib.js_utils import js_escaped_string
+from openedx.core.djangolib.markup import HTML
+%>
+<%block name="content">
+
+<style>
+
+.section-update-message .update-message-content .course-detail-item .course-detail-img img {
+width: 60px;
+vertical-align: middle;
+}
+.section-update-message .update-message-content .course-detail-item .course-detail-img, .section-update-message .update-message-content .course-detail-item .course-detail-item-text {
+display: inline-block;
+vertical-align: middle;
+}
+.section-update-message .update-message-content .course-detail-item p.course-detail-paragraph {
+margin: 0px;
+}
+.section-update-message .update-message-content .course-detail-item h2.course-detail-heading {
+color: #707070;
+margin-top: 35px;
+margin-bottom: 0px;
+font-size: 20px;
+}
+.section-update-message {
+background: #F3F6FB;
+width: 100%;
+height: auto;
+padding: 20px;
+margin-bottom: 35px;
+}
+.section-update-message .welcome-message {
+color: #707070;
+border: none;
+font-size: 20px;
+padding: 0px;
+}
+.section-update-message .update-message-content .course-detail-item {
+margin-bottom: 15px;
+}
+
+.section-update-message .update-message-content .course-detail-item .course-detail-show-btn {
+float: right;
+margin-right: 20px;
+color: #3C64B1;
+margin-top: 25px;
+font-size: 20px;
+}
+
+</style>
+
+<div class="update-message-content">
+<div class="course-detail-item">
+
+<div class="course-detail-img">
+<img src="https://i.ibb.co/SrtJjm3/calender-icon.png" alt="calender-icon" border="0">
+</div>
+
+<div class="course-detail-item-text">
+<h2 class="course-detail-heading">October 26, 2020</h2>
+</div>
+
+<div class="course-detail-show-btn">
+<a type="button" class="show-content collapsed" data-toggle="collapse" data-target="#update-message-toggle" aria-expanded="false">Show</a>
+</div>
+</div>
+
+
+<div class="welcome-message collapse" id="update-message-toggle">
+    ${HTML(welcome_message_html)}
+</div>
+</div>
+
+</%block>
+
+<%static:webpack entry="WelcomeMessage">
+    new WelcomeMessage({
+        dismissUrl: "${dismiss_url | n, js_escaped_string}",
+    });
+</%static:webpack>

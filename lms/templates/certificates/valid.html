@@ -1,0 +1,77 @@
+<%page expression_filter="h"/>
+<%inherit file="accomplishment-base.html" />
+<%! from django.utils.translation import gettext as _ %>
+
+% if user.is_authenticated and user.id == int(accomplishment_user_id):
+<%include file="_accomplishment-banner.html" />
+% endif
+<%include file="_accomplishment-introduction.html" />
+
+% if course_id == "course-v1:UNU-INWEH+INWEH-04+2019":
+<%include file="custom_cert.html" />
+% elif course_id == "course-v1:UNU-INWEH+INWEH-03+2019":
+<%include file="Pss_custom_cert1.html" />
+% elif course_id == "course-v1:UNU-INWEH+INWEH-20+2023_T4":
+<%include file="gda_gee_cert.html" />
+% elif course_id == "course-v1:UNU-INWEH+INWEH-02+2020":
+<%include file="big_data_custom_cert.html" />
+% elif course_id == "course-v1:UNU-INWEH+INWEH-05+2020":
+<%include file="big_data_custom_cert.html" />
+% elif course_id == "course-v1:UNU-INWEH+INWEH-07+2019":
+<%include file="big_data_custom_cert.html" />
+% elif course_id == "course-v1:UNU-INWEH+INWEH-10+2020":
+<%include file="unconventional_water_resources.html" />
+% elif course_id == "course-v1:UNU-INWEH+INWEH-14+2021T2":
+<%include file="L_eau_et_les_Migrations.html"/>
+% elif course_id == "course-v1:UNU-INWEH+INWEH-14+2020":
+<%include file="Sistema_de_soporte.html"/>
+% elif course_id == "course-v1:UNU-INWEH+INWEH-15+2022":
+<%include file="big_data_custom_cert.html" />
+% elif course_id == "course-v1:UNU-INWEH+INWEH-16+2023_T1":
+<%include file="active_passive.html" />
+% elif course_id == "course-v1:UNU-INWEH+INWEH-17+2023_T1":
+<%include file="spetio_temp.html" />
+% elif course_id == "course-v1:UNU-INWEH+INWEH-18+2023_T2":
+<%include file="custom_certificate_unu.html" />
+% elif course_id == "course-v1:UNU-INWEH+INWEH-19+2023-T2":
+<%include file="spatial_data_mgt_google_earth.html" />
+% elif course_id == "course-v1:UNU-INWEH+INWEH-13+2019":
+<%include file="pss_french_cert.html" />
+% elif course_id == "course-v1:UNU-INWEH+INWEH-14+2020":
+<%include file="Sistema_de_soporte.html" />
+% elif course_id == "course-v1:UNU-INWEH+INWEH-26+2024-T2":
+<%include file="water-and-health-targeting-impact.html" />
+% elif course_id == "course-v1:UNU-INWEH+INWEH-10+2024-T2":
+<%include file="unconventional_water_resources.html" />
+% elif course_id == "course-v1:UNNU_INWEH+INWEH-21+2024-T2":
+<%include file="unconventional_water_resources_persian.html" />
+% elif course_id == "course-v1:UNU-INWEH+INWEH-22+2024-T1":
+<%include file="water-and-health-persian-inweh22.html" />
+% elif course_id == "course-v1:UNU-INWEH+INWEH-01+2024-T2":
+<%include file="global_water_security_2024.html" />
+% elif course_id == "course-v1:UNU-INWEH+INWEH-24+2024-T2":
+<%include file="global_water_security_persian.html" />
+% elif course_id == "course-v1:UNU-INWEH+INWEH-11+2021T1":
+<%include file="iwrm-inweh-11-2021T1.html" />
+% else:
+<%include file="_accomplishment-rendering.html" />
+% endif
+
+<style>
+.wrapper-about {
+    display: none;
+}
+.accomplishment-rendering .accomplishment-summary, .accomplishment-rendering .accomplishment-statement-detail {
+    font-size: 16px !important;
+}
+.accomplishment .accomplishment-orgs .wrapper-organization {
+    max-width: 100% !important;
+}
+</style>
+
+<div class="wrapper-about">
+    <aside role="complementary" class="about" aria-label=${_("About {platform_name} Certificates").format(platform_name=settings.PLATFORM_NAME)}>
+        <%include file="_about-edx.html" />
+        <%include file="_about-accomplishments.html" />
+    </aside>
+</div>

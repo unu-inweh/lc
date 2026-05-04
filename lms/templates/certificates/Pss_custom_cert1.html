@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate</title>
+    <style>
+        @page {
+            margin: 0;
+        }
+
+        body {
+            margin: 0;
+        }
+
+        .certificate-wrapper {
+            position: relative;
+            font-family: Baskerville Old Face;
+            padding: 20px;
+            margin: 0 auto;
+        }
+        .certificate-logo {
+            align-items: center;
+            justify-content: center;
+
+            display: flex;
+        }
+
+        .certificate-logos {
+            max-width: 610px;
+            margin: 0 auto;
+        }
+
+        .certificate-logo img {
+            width:35%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .certificate-title {
+            text-align: center;
+            font-size: 62px;
+            font-family: Baskerville Old Face;
+            font-weight: 900;
+            margin: 30px 0 0 0;
+        }
+
+        .certificate-heading {
+            text-align: center;
+            margin-top: 5px;
+            font-weight: 500;
+            font-size: 30px;
+        }
+
+        .certificate-container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .certificate-para {
+            text-align: center;
+            margin: 0 auto;
+            width: 100%;
+        }
+        .stud-cert{
+            margin-top: 60px;
+
+        }
+        hr.divider {
+            margin-bottom: 20px;
+            width: 520px;
+            border-color: #000;
+            border-width: 1px;
+            margin-top: 0px;
+        }
+        p.divider {
+    margin: 40px auto 40px auto;
+    width: 520px;
+    border-bottom: 2px solid;
+    text-align: center;
+    font-size: 28px;
+    text-transform: capitalize;
+}
+
+        .signature-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 50px;
+        }
+
+        .certificate-footer {
+            width: 100%;
+            margin: -90px 0 0 0;
+        }
+
+        .certificate-bg {
+            position: absolute;
+            top: 10px;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: top;
+            z-index: 0;
+        }
+
+        .signature-sign hr {
+            border-color: #000000;
+            border-width: 1px;
+        }
+
+        .signature-sign p {
+            color: #12476E;
+            font-family: Arial;
+            text-align: center;
+            margin: 5px 0;
+        }
+
+        .bolded-text {
+            font-size: 16px;
+            font-weight: 900;
+        }
+
+        .normal-text {
+            font-size: 16px;
+            letter-spacing: -1px;
+        }
+        .line-2 {
+            max-width: 920px;
+        }
+
+        .signature-img {
+            text-align: center;
+        }
+
+        .signature-img img {
+            width: auto;
+            max-height: 50px;
+        }
+        .certificate-para{
+            font-size: 20px;
+        }
+        .title-text{
+            font-size: 25px;
+            font-weight: 900;
+        }
+@page {
+    size: A4 landscape;
+    margin: 0cm;
+padding:0cm;
+
+}
+
+@media print {
+    html, body {
+       padding:0cm;
+	margin: 0cm;    
+    }
+}
+
+
+
+    </style>
+</head>
+
+<body>
+    <div class="certificate-wrapper">
+        <div class="certificate-container">
+            <div class="certificate-logos">
+                <div class="certificate-logo">
+                    <img src="https://lc.unu.edu/media/certificate_template_assets/4/logo-1.png" alt="">
+                </div>
+            </div>
+            <h1 class="certificate-title">United Nations University</h1>
+            <h2 class="certificate-heading">CERTIFICATE</h2>
+            <p class="certificate-para line-1">
+                The United Nations University Institute for Water, Environment and Health recognises that
+            </p>
+            <p class="divider"><span>${accomplishment_copy_name}</span></p>
+            <p class="certificate-para line-2">
+                has successfully completed the 3-hour course on
+                <br>
+                <strong class="title-text">SDG 6 POLICY SUPPORT SYSTEM</strong>
+                <br>
+                using the <strong>UNU-INWEH</strong> online Learning Center on ${certificate_date_issued}
+            </p>
+            <div class="signature-container">
+                <div class="signature-sign">
+                    <div class="signature-img">
+                        <img src="/asset-v1:UNU-INWEH+INWEH-10+2024-T2+type@asset+block@kaveh-signature.png" alt=kaveh-signature"">
+                        <hr>
+                    </div>
+                    <p class="normal-text"> Professor Kaveh Madani
+                    </p>
+                    <p class="normal-text"> Director, UNU Institute for Water, Environment and Health
+                    </p>
+                </div>
+            </div>
+        </div>
+        <img class="certificate-bg" src="https://lc.unu.edu/media/certificate_template_assets/8/bg.png" alt="">
+    </div>
+</body>
+
+</html>
